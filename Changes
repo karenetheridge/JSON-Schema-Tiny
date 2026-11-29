@@ -1,6 +1,6 @@
 Revision history for JSON-Schema-Tiny
 
-{{$NEXT}}
+0.036     2026-11-29 17:34:24Z
           - fix incorrect uses of "autovivification" throughout
 
 0.035     2026-11-27 23:58:56Z
