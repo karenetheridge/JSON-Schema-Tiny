@@ -156,7 +156,7 @@ sub _evaluate_subschema ($data, $schema, $state) {
   my $canonical_uri = canonical_uri($state);
   my $schema_location = $state->{traversed_keyword_path}.$state->{keyword_path};
   {
-    use autovivification qw(fetch store);
+    use if $ENV{AUTHOR_TESTING}, autovivification => qw(fetch store);
     abort($state, 'EXCEPTION: infinite loop detected (same location evaluated twice)')
       if grep substr($schema_location, 0, length) eq $_,
         keys $state->{seen}{$state->{data_path}}{$canonical_uri}->%*;
