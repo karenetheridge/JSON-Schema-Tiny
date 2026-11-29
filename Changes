@@ -1,6 +1,7 @@
 Revision history for JSON-Schema-Tiny
 
 {{$NEXT}}
+          - bump required version of Math::BigInt for bdiv, bmod fixes
 
 0.036     2026-11-29 17:34:24Z
           - fix incorrect uses of "autovivification" throughout
