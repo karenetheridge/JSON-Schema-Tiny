@@ -12,7 +12,7 @@ our $VERSION = '0.036';
 use 5.020;  # for unicode_strings, signatures, postderef features
 use stable 0.031 'postderef';
 use experimental 0.026 qw(signatures args_array_with_signatures);
-use if $ENV{AUTHOR_TESTING}, autovivification => warn => qw(fetch store exists delete);
+no if $ENV{AUTHOR_TESTING}, autovivification => warn => qw(fetch store exists delete);
 use if "$]" >= 5.022, experimental => 're_strict';
 no if "$]" >= 5.031009, feature => 'indirect';
 no if "$]" >= 5.033001, feature => 'multidimensional';
@@ -156,7 +156,7 @@ sub _evaluate_subschema ($data, $schema, $state) {
   my $canonical_uri = canonical_uri($state);
   my $schema_location = $state->{traversed_keyword_path}.$state->{keyword_path};
   {
-    use autovivification qw(fetch store);
+    use if $ENV{AUTHOR_TESTING}, autovivification => qw(fetch store);
     abort($state, 'EXCEPTION: infinite loop detected (same location evaluated twice)')
       if grep substr($schema_location, 0, length) eq $_,
         keys $state->{seen}{$state->{data_path}}{$canonical_uri}->%*;
